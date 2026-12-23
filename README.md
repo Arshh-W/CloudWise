@@ -55,6 +55,7 @@ The backend environment keys are `PORT`, `DATABASE_URL`, `ROLL_NO`, `COMMIT_SHA`
 ### API
 
 - `GET /health` → `roll_no`, `problem: 2`, and a seven-character `commit`; does not access the database.
+- `GET /` → API status and endpoint guidance; does not access the database.
 - `POST /api/estimate` → full recommendation, 30-day model cost breakdown, 24-hour elasticity simulation, break-even calculation, and reserved/on-demand optimizer. JSON fields: `rps` (exactly 24 finite non-negative numbers), `users`, `storageGb`, `transferOutGb` (finite non-negative numbers), `osLevelControl`, and `onCampusData` (booleans).
 - `POST /api/scenarios` → validates the same workload, computes the estimate, and saves the name, input, and result in Neon; returns the saved record and UUID.
 - `GET /api/scenarios` → latest 100 saved scenario names and timestamps.

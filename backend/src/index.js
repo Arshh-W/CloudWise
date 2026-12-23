@@ -16,6 +16,19 @@ const port = Number(process.env.PORT) || 3001;
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.json({ limit: "32kb" }));
 
+app.get("/", (_request, response) => {
+  response.json({
+    service: "CloudWise API",
+    status: "ok",
+    health: "/health",
+    endpoints: {
+      estimate: "POST /api/estimate",
+      scenarios: "GET, POST /api/scenarios",
+      scenario: "GET /api/scenarios/:id",
+    },
+  });
+});
+
 app.get("/health", (_request, response) => {
   response.json({
     roll_no: process.env.ROLL_NO || "PENDING",
